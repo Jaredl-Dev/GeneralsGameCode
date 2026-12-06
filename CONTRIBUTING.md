@@ -13,6 +13,28 @@ Prefer opening fewer high quality Pull Requests over many low quality ones. Prio
 Ensure that you have read and understood the [AI Contribution Policy](AI_POLICY.md).
 
 
+## Agent skills
+
+`.agents/skills` holds skills for AI coding agents in the [Agent Skills](https://agentskills.io) format. Claude Code only loads skills from `.claude/skills`, so Claude Code users link that folder to `.agents/skills` once per checkout. Run the commands below from the repository root; they ask before creating the link. AI agents must show these commands to the user and run them only after the user approves.
+
+Windows (PowerShell):
+
+```powershell
+New-Item -ItemType Directory -Force .claude | Out-Null
+if (Test-Path .claude\skills) { ".claude\skills already exists" } else { New-Item -ItemType Junction -Path .claude\skills -Target (Resolve-Path .agents\skills).Path -Confirm }
+```
+
+Linux and macOS:
+
+```sh
+mkdir -p .claude
+if [ -e .claude/skills ]; then echo ".claude/skills already exists"; else
+  printf 'Link .claude/skills to .agents/skills? [y/N] '; read -r answer
+  case "$answer" in [yY]*) ln -s ../.agents/skills .claude/skills ;; esac
+fi
+```
+
+
 ## Code guidelines
 
 ### Scope of code changes
