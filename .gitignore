@@ -1,5 +1,6 @@
 # Ignore everything starting with dot, except specific files.
 .*
+!.agents
 !.editorconfig
 !.gitignore
 !.gitattributes
